@@ -41,6 +41,7 @@
 
 - 12/31/2026 (Version 6.14)
 
+   - Fixed tokenization of supported HTML entities so escaped text is decoded correctly (#111, thanks to @FranmoFR).
    - Included text from nested `<div>` blocks in `PlainText`, preserved their internal line breaks, and refreshed the result when `GeneratePlainText` changes (#112, thanks to @FranmoFR).
    - Improved queued visual-item processing for long sequences containing only punctuation (#113, thanks to @FranmoFR).
    - Reused the VCL bitmap buffer for opaque painting and repainted its background on every frame (#113, thanks to @FranmoFR).
