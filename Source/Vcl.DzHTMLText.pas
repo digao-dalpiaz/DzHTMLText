@@ -956,6 +956,8 @@ procedure TDzHTMLText.SetParent(AParent: TWinControl);
 begin
   inherited;
   ParentForm := GetParentForm(Self);
+  // A new parent can change the available layout and scaling context.
+  FirstRebuild := False;
 end;
 {$ENDIF}
 
@@ -1339,7 +1341,8 @@ procedure TDzHTMLText.Paint;
 begin
   inherited;
 
-  if not FirstRebuild then Rebuild;
+  // Build the initial layout on paint, but keep batched updates deferred.
+  if not FirstRebuild and (UpdatingSemaphore = 0) then Rebuild;
 
   ExecPaint;
 end;
@@ -1934,8 +1937,11 @@ begin
   //when using component inside a Frame, canvas is not available imediatelly
   //so this var controls when canvas becomes available
   if Canvas = nil then Exit;
-  FirstRebuild := True;
   {$ENDIF}
+
+  FirstRebuild := False;
+  FSelectedLink := nil;
+  SetCursorByLink(False);
 
   VisualItems.Clear; //clean visual items
   LLinkRef.Clear; //clean old links
@@ -1945,9 +1951,8 @@ begin
 
   {$IFDEF FMX}FMXCallTokenEngine{$ELSE}CallTokenEngine{$ENDIF};
 
-  //reset selected link
-  FSelectedLink := nil;
-  SetCursorByLink(False);
+  // The layout is ready only after the token engine completed successfully.
+  FirstRebuild := True;
 
   //update link by cursor pos
   P :=
