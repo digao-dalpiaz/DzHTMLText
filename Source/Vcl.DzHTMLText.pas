@@ -1345,8 +1345,8 @@ begin
 end;
 
 procedure TDzHTMLText.ExecPaint;
-var
 {$IFDEF FMX}
+var
   State: TCanvasSaveState;
 {$ENDIF}
 begin
