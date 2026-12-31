@@ -20,6 +20,11 @@ uses
 
 const
   STR_SPACE = ' ';
+  HTML_ENTITIES: array[0..2] of string = (
+    '&amp;',
+    '&lt;',
+    '&gt;'
+  );
 
 {$INCLUDE Types.inc}
 type
@@ -41,7 +46,7 @@ type
     class function IsCJKChar(const C: Char): Boolean; inline;
   public
     class function IsPunctuationChar(const C: Char): Boolean;
-    class function FindNextWordBreakChar(const A: string; From: Integer): Integer; inline;
+    class function FindNextWordBreakChar(const A: string; From: Integer): Integer;
   end;
 
 function SplitStr(const Str, Separator: string; var Left: string; var Right: string): Boolean;
@@ -122,17 +127,54 @@ end;
 {$ENDREGION}
 
 {$REGION 'TDHCharUtils'}
-class function TDHCharUtils.FindNextWordBreakChar(const A: string; From: Integer): Integer;
+function StartsWithEntity(const A: string; Position: Integer; const Entity: string): Boolean;
 var
   I: Integer;
+begin
+  Result := Length(A) - Position + 1 >= Length(Entity);
+  if not Result then Exit;
+
+  for I := 1 to Length(Entity) do
+    if A[Position + I - 1] <> Entity[I] then
+      Exit(False);
+end;
+
+function SupportedEntityLengthAt(const A: string; Position: Integer): Integer;
+var
+  Entity: string;
+begin
+  for Entity in HTML_ENTITIES do
+    if StartsWithEntity(A, Position, Entity) then
+      Exit(Length(Entity));
+
+  Result := 0;
+end;
+
+class function TDHCharUtils.FindNextWordBreakChar(const A: string; From: Integer): Integer;
+var
+  I, EntityLength: Integer;
   C: Char;
 begin
-  for I := From to A.Length do
+  I := From;
+  while I <= Length(A) do
   begin
     C := A[I];
 
+    // Keep supported HTML entities intact so the later decoder sees the semicolon.
+    if C = '&' then
+    begin
+      EntityLength := SupportedEntityLengthAt(A, I);
+      if EntityLength > 0 then
+      begin
+        Inc(I, EntityLength);
+        Continue;
+      end;
+    end;
+
     if CharInSet(C, [STR_SPACE,'<','>','/','\',#13,#10]) or IsPunctuationChar(C) or IsCJKChar(C) then
       Exit(I);
+
+    Inc(I);
   end;
 
   Result := 0;
