@@ -1347,7 +1347,7 @@ function TDzHTMLText.GetRealColor(Color: TAnyColor): TAnyColor;
 begin
   {$IF Defined(DCC) and Defined(VCL)}
   if (Color<>clNone) and (seFont in StyleElements) then
-    Result := StyleServices.GetSystemColor(Color)
+    Result := StyleServices{$IF CompilerVersion >= 34}(Self){$IFEND}.GetSystemColor(Color)
   else
   {$ENDIF}
   Result := Color;
@@ -1417,8 +1417,8 @@ begin
       C.Brush.Color := GetColorresolvingParent
     else
     {$ELSE}
-    if (seClient in StyleElements) {and not (csDesigning in ComponentState)} then
-      C.Brush.Color := StyleServices.GetSystemColor(Color)
+    if seClient in StyleElements then
+      C.Brush.Color := StyleServices{$IF CompilerVersion >= 34}(Self){$IFEND}.GetSystemColor(Color)
     else
     {$ENDIF}
       C.Brush.Color := Color;
