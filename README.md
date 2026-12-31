@@ -2,10 +2,10 @@
 
 [![YouTube](https://img.youtube.com/vi/rDRJqccQlkw/0.jpg)](https://www.youtube.com/watch?v=rDRJqccQlkw)
 
-*Brazilian Portuguese video. Please select automatic translations on YouTube video options.*
+*The video is in Brazilian Portuguese. To view translated subtitles, enable automatic translation in YouTube’s subtitle settings.*
 
 # DzHTMLText
-## Delphi and Lazarus HTML Label component
+## HTML label component for Delphi and Lazarus
 
 ![Delphi Supported Versions](https://img.shields.io/badge/Delphi%20Supported%20Versions-XE3..12-blue.svg)
 ![Platforms](https://img.shields.io/badge/Platforms-Win32,Win64,Android,iOS,Mac,Linux-red.svg)
@@ -41,53 +41,53 @@
 
 - 12/31/2026 (Version 6.14)
 
-   - Improve queued visual-item processing for long punctuation-only sequences (#113).
-   - Reuse the VCL opaque-paint bitmap buffer and repaint its background on each frame (#113).
+   - Improved queued visual-item processing for long sequences containing only punctuation (#113).
+   - Reuse the VCL bitmap buffer for opaque painting and repaint its background on every frame (#113).
    - Cache VCL image-list icons and clear the cache when the text or image list changes (#113).
 
 - 01/23/2026 (Version 6.13)
 
-   - Fix line break detection for Android platform.
+   - Fixed line-break detection on Android.
 
 - 01/17/2026 (Version 6.12)
 
-   - Add Justify align supporting.
-   - New FullWidth property.
+   - Added support for justified alignment.
+   - Added the `FullWidth` property.
    
 <details>
   <summary>Click here to view the entire changelog</summary>
 
 - 11/22/2025 (Version 6.11)
 
-   - Fixed Delphi 10.3 and below compiling (TImageList.IsScaled only available in Delphi 10.4)
+   - Fixed compilation with Delphi 10.3 and earlier (`TImageList.IsScaled` is only available in Delphi 10.4 and later).
 
 - 11/22/2025 (Version 6.10)
 
-   - Fixed Lazarus compiling (TImageList.IsScaled only available in Delphi)
+   - Fixed compilation with Lazarus (`TImageList.IsScaled` is only available in Delphi).
 
 - 08/16/2025 (Version 6.9)
 
-   - Fixed full VCL Themes support
-   - Fixed images scaling in VCL when using ImageList with Scaled=True
-   - Fixed internal builder order in VCL to avoid incorrect construction when loading form with scaling
+   - Fixed full support for VCL themes.
+   - Fixed image scaling in VCL when using an image list with `Scaled=True`.
+   - Fixed the internal builder order in VCL to prevent incorrect construction when loading a scaled form.
 
 - 03/15/2025 (Version 6.8)
 
-   - Right-to-left (RTL) text supporting.
-   - When using a Div without "keep properties" (default), now Horizontal Text Alignment get the same value as component pre-defined Horizontal Alignment.
+   - Added support for right-to-left (RTL) text.
+   - When using a div without the `holdprops` parameter (the default), its horizontal text alignment now uses the component’s predefined horizontal alignment.
 
 - 01/26/2025 (Version 6.7)
 
-   - Fixed Lazarus compiling (GDI+ units)
+   - Fixed compilation with Lazarus (GDI+ units).
 
 - 11/14/2024 (Version 6.6)
 
-   - Use GDI painting from Windows API when using VCL + Windows to draw rounded div
-   - Fix access violation when DPI Scaling in VCL (early access to TForm.Monitor)
+   - Use the Windows GDI API to draw rounded divs in VCL.
+   - Fixed an access violation during VCL DPI scaling caused by accessing `TForm.Monitor` too early.
 
 - 10/14/2024 (Version 6.5)
 
-   - New Corner Radius ("radius") property for Div tag
+   - Added the `radius` property to the div tag.
 
 - 03/26/2024 (Version 6.4)
 
@@ -95,39 +95,39 @@
 
 - 03/25/2024 (Version 6.3)
 
-   - VCL font scaling review (Height is calculated by default screen PPI)
+   - Reviewed VCL font scaling; height is calculated using the default screen PPI.
 
 - 03/24/2024 (Version 6.2)
 
    - Better FMX design-time border (using the Delphi pattern).
-   - Keep Canvas properties state in FMX (font changes and other Canvas properties were retained and could affect the painting of other controls on the form)
+   - Preserve the FMX canvas state so font changes and other canvas properties do not affect how other controls on the form are painted.
 
 - 02/26/2024 (Version 6.1)
 
-   - Opacity supporting in FMX environment.
+   - Added opacity support in FMX.
 
 - 02/23/2024 (Version 6.0)
 
-   - New Design packages (build all packages and install only design packages). *The old packages were transformed into Runtime-only packages, so if you already had the component installed previously, you may receive an error message in Delphi saying that the package cannot be installed as it is Runtime-only. You can ignore this message, as the package will not be installed and will no longer be loaded at Designtime.*
-   - New Syntax Errors list (right click on component in design mode and choose "Show Syntax Errors"). The component border will appear red when syntax errors.
-   - Fixed word bounds size calculation for some platforms in FMX environment, like Android. The component was using MeasureCanvas to calculate bounds before canvas becomes available. Some platforms return wrong size (smaller) when using generic MeasureCanvas. Now we are using original Canvas, building tokens when Canvas becomes available. **This fix resolves the issue of characters cut in half at the end of the word.**
-   - Fixed Tab margin on first line and Tab x Line Item x Paragraph Indent margin overload.
+   - Added design packages. Build all packages and install only the design packages. *The old packages became runtime-only packages. If you previously installed the component, Delphi may report that a runtime-only package cannot be installed. You can ignore this message; the package will not be installed or loaded at design time.*
+   - Added a syntax error list. At design time, right-click the component and select “Show Syntax Errors.” The component’s border turns red when syntax errors are present.
+   - Fixed word-bound calculations on some FMX platforms, including Android. The component previously used `MeasureCanvas` before the canvas was available, and some platforms returned bounds that were too small. It now builds tokens when the actual canvas becomes available, preventing the last characters of words from being clipped.
+   - Fixed first-line tab margins and overlapping margins between tabs, list items, and paragraph indents.
    - Reintroduced `<FLOAT>` tag (as obsolete tag).
 
 - 02/20/2024 (Version 5.3)
 
-   - Reorganization of component folders (Please completely delete the previous component folder). **WARNING! DCU output folder changed. Now output directory is `Lib\{Platform}\{Config}`. Please review your Library Paths.**
-   - Auto-install now supports Delphi 12.
+   - Reorganized the component folders. Delete the previous component folder before installing this version. **WARNING: The DCU output folder changed to `Lib\{Platform}\{Config}`. Review your library paths.**
+   - Added auto-install support for Delphi 12.
 
 - 01/21/2024 (Version 5.2)
 
-   - Fixed left margin after List tags (Unordered and Ordered lists).
+   - Fixed the left margin after unordered and ordered list tags.
    - Reintroduced `<T>` and `<TF>` tags.
-   - New PlainText and GeneratePlainText properties (public) - removed HTMLToPlainText method.
+   - Added the public `PlainText` and `GeneratePlainText` properties; removed the `HTMLToPlainText` method.
 
 - 01/12/2024 (Version 5.1)
 
-   - Improved VCL x FMX x HTML color notation. Please read Color Notation topic.
+   - Improved color notation for VCL, FMX, and HTML. See the Color Notation section.
 
 - 01/05/2024 (Version 5.0)
 
@@ -137,56 +137,55 @@
    | Please use new tag `<DIV>`                                                            |
    | (`<T>` and `<TF>` reintroduced in version 5.2, `<FLOAT>` reintroduced in version 6.0) |
 
-   - **NEW COMPONENT ENGINE!!!**
+   - **New component engine.**
    - Improved token processing performance
-   - FmxLinux supporting
-   - Refactoring Scaling in VCL
+   - Added FMXLinux support.
+   - Refactored VCL scaling.
    - Fixed Lazarus Scaling (Lazarus IDE stores Design DPI)
-   - New Div Tag (`<DIV>`)
-   - Removed Tab and Float Tags (`<T>`, `<TF>`, `<FLOAT>`) - *please use new Div tag*
-   - New Header Tag (`<H>`)
-   - New Custom Style Tag (`<STYLE>`)
-   - Font Style tags (Bold, Italic, Underline and Strikeout) now supports "turn off" parameter
-   - Spoiler tag now supports display already expanded
-   - Fixed Offset tag to not extend background color in the offset area
-   - Fixed Linux (in Lazarus) compilation (DEFAULT_DPI const)  
+   - Added the `<DIV>` tag.
+   - Removed the `<T>`, `<TF>`, and `<FLOAT>` tags; use the new `<DIV>` tag instead.
+   - Added the `<H>` header tag.
+   - Added the `<STYLE>` tag for custom styles.
+   - Bold, italic, underline, and strikeout tags now support an “off” parameter.
+   - The spoiler tag can now display its content expanded by default.
+   - Fixed the offset tag so the background color no longer extends into the offset area.
+   - Fixed compilation on Linux with Lazarus (`DEFAULT_DPI` constant).
    - Removed DesignDPI property (**WARNING!!! If you defined a value other than the default in this property, when opening the form, this value will be removed, but that's okay, because the design of forms in Delphi is always based on 96 pixels per inch**)
-   - Linux auto scaling supporting on Lazarus
-   - Removed TFontPt class (now using TPixels for Font Size)
-   - Fixed supporting decimal values in all TPixels parameters in FMX
-   - Fixed decimal values in tags parameters to use "." as decimal separator in FMX environment (TPixels)
-   - Fixed Spoiler name as case-insensitive
-   - New ParagraphCount property (read-only)
-   - New LineHorzAlign property
-   - New ParagraphSpacing property
-   - Supporting spaces in tag parameters (auto trim)
-   - New AutoBreak property
-   - Supporting tag params using multiple lines
-   - Include space char automatically when using `<NBR>` tag or AutoBreak disable, in text sequence between lines
-   - TDHLinkRef.Text now is TStringBuilder
-   - Set Left Margin when using List Items (Ordered and Unordered lists) - align text when item has multiple lines
-   - Tag `<BR>` now supports parameter to specify if a new paragraph or a continuous line
-   - New Tag `<PI>` - paragraph indent
-   - New Transparent property for VCL
+   - Added automatic scaling on Linux with Lazarus.
+   - Removed the `TFontPt` class; font size now uses `TPixels`.
+   - Added support for decimal values in all FMX `TPixels` parameters.
+   - Fixed FMX tag parameters to use a period (`.`) as the decimal separator for `TPixels` values.
+   - Made spoiler names case-insensitive.
+   - Added the read-only `ParagraphCount` property.
+   - Added the `LineHorzAlign` and `ParagraphSpacing` properties.
+   - Added support for spaces in tag parameters (automatically trimmed).
+   - Added the `AutoBreak` property.
+   - Added support for tag parameters split across multiple lines.
+   - Automatically insert a space between lines when using `<NBR>` or when `AutoBreak` is disabled.
+   - Changed `TDHLinkRef.Text` to use `TStringBuilder`.
+   - Set the left margin for ordered and unordered list items so wrapped lines align with the item text.
+   - The `<BR>` tag now accepts a parameter to choose between a new paragraph and a continuous line.
+   - Added the `<PI>` tag for paragraph indentation.
+   - Added the `Transparent` property for VCL.
 
 - 12/05/2023 (Version 4.4)
 
-   - Fixed Lazarus compilation (ScalingUtils directive).
+   - Fixed compilation with Lazarus (the `ScalingUtils` directive).
 
 - 12/04/2023 (Version 4.3)
 
-   - Fixed RetrieveMonitorPPI when using non DLL delayed platform (Lazarus). This caused an error when trying to use the component on Windows versions below 8.1, as it tried to load the SHCORE.DLL dll, even though it was not used. 
+   - Fixed `RetrieveMonitorPPI` on platforms that do not use delayed DLL loading (Lazarus). Previously, this could cause an error on Windows versions earlier than 8.1 because the component tried to load `SHCORE.DLL` even when it was not needed.
 
 - 06/19/2023 (Version 4.2)
 
    - DPI Scaling improvements
-   - New DesignDPI property (only in VCL + Windows environment)
-   - Simplifyed VCL x FMX units (using INCLUDE directive)
-   - Included ScalingUtils to VCL package
-   - Removed GenUnit app
-   - New Component DCR icons (transparency)
-   - New alias for internal objects (TAnyRect, TAnyColor, TAnyPoint...) - avoid incorrect using in other units
-   - Fixed FMX background size problem when bounds are not integer values
+   - Added the `DesignDPI` property (VCL on Windows only).
+   - Simplified VCL and FMX units using the `INCLUDE` directive.
+   - Added `ScalingUtils` to the VCL package.
+   - Removed the GenUnit application.
+   - Added component DCR icons with transparency.
+   - Added aliases for internal types (`TAnyRect`, `TAnyColor`, `TAnyPoint`, and others) to prevent naming conflicts with other units.
+   - Fixed an FMX background-sizing issue when bounds are not integer values.
 
 - 04/26/2023 (Version 4.1)
 
@@ -194,22 +193,20 @@
 
 - 04/11/2023 (Version 4.0)
 
-   - DPI Scaling supporting for VCL (Windows and Linux)
+   - Added DPI scaling support for VCL on Windows and Linux.
 
 - 04/07/2023 (Version 3.11)
 
-   - New `<LINE>` tag
-   - New `<VALIGN>` tag
-   - New `<OFFSET>` tag
-   - Fixed MaxWidth to calc correct width size when using borders
+   - Added the `<LINE>`, `<VALIGN>`, and `<OFFSET>` tags.
+   - Fixed `MaxWidth` so it calculates the correct text width when borders are used.
 
 - 01/02/2022 (Version 3.10)
 
-   - Fixed canvas usage when component is loading in FMX environment using MeasureCanvas. This will avoid access violation in canvas when component is loading (Issue #65).
+   - Fixed canvas usage while the component loads in FMX by using `MeasureCanvas`. This prevents a canvas access violation during loading (issue #65).
 
 - 11/03/2021 (Version 3.9)
 
-   - Fixed to clear and renew selected link when rebuilding text contents, avoiding access violation when mouse stay at the same previous link (Issue #59).
+   - Cleared and refreshed the selected link when rebuilding text, preventing an access violation when the mouse remains over the previously selected link (issue #59).
 
 - 09/12/2021 (Version 3.8)
 
@@ -217,25 +214,25 @@
 
 - 08/05/2021 (Version 3.7)
 
-   - Fixed access violation error when creating component on iOS (when canvas not present yet).
-   - Open link support for Mac and iOS.
+   - Fixed an access violation when creating the component on iOS before the canvas is available.
+   - Added support for opening links on macOS and iOS.
 
 - 06/13/2021 (Version 3.6)
 
-   - New HTMLToPlainText function, removing HTML tags and unescaping special HTML identifiers.
+   - Added the `HTMLToPlainText` function to remove HTML tags and decode HTML entities.
 
 - 04/21/2021 (Version 3.5)
 
-   - Fixed `<LI>` tag incorrect overlap painting when using multiple items in the same line of HTML code.
+   - Fixed overlapping `<LI>` items when multiple items appear on the same line of HTML.
   
 - 03/31/2021 (Version 3.4)
 
-   - New Borders property, allowing to define the text area margins.
+   - Added the `Borders` property to define the text area margins.
 
 - 03/21/2021 (Version 3.3)
 
-   - VCL custom themes supporting.
-   - Fixed FMX measuring type (now uses `Single` instead `Integer` type, avoiding incorrect canvas bounds drawing).  
+   - Added support for custom VCL themes.
+   - Fixed FMX measurement by using `Single` instead of `Integer`, preventing incorrect canvas bounds.
   
 - 03/13/2021 (Version 3.2)
 
@@ -243,43 +240,43 @@
 
 - 03/05/2021 (Version 3.1)
 
-   - Fixed OnLinkClick event error when returning from event handler, if link is no longer selected.
+   - Fixed an `OnLinkClick` error that occurred when the event handler returned after the link was no longer selected.
 
 - 02/10/2021 (Version 3.0)
 
    - **FMX support!**
    - Color notation now supports 6-digit (HTML) and 8-digit (Delphi) format, prefixed `#` or `$`.
-   - Transparent support for FMX environment (Use Color = Null).
-   - Multiple image format when using Resources in FMX environment.
+   - Added transparency support in FMX (set `Color` to `Null`).
+   - Added support for multiple image formats in FMX resources.
    - *FMX Remarks:*
       - Images property (ImageList) only available for Delphi XE8 or higher (using always first Layer in ImageList).
-      - AutoOpenLink property only works in Windows, Linux and Android environments (not available in iOS and MacOS).
+      - The `AutoOpenLink` property works only on Windows, Linux, and Android (not on iOS or macOS).
    - **Warning: VCL unit changed from DzHTMLText to Vcl.DzHTMLText. If you are not using "Vcl" in Unit Scope Names property in Delphi Compiler options, please review your "uses" clauses.**
    - Removed Delphi XE2 from the list of environments as it was never possible to compile in this version.
-   - Fixed Linux compatibility (Paint method, platform specific LineBreak, Link Text capture causing error).
-   - Fixed AutoOpenLink to do nothing when there is no target on link.
-   - Fixed AutoWidth and AutoHeight to repaint correctly according to calculated text positions.
+   - Fixed Linux compatibility issues with the `Paint` method, platform-specific line breaks, and link text capture.
+   - Fixed `AutoOpenLink` so it does nothing when a link has no target.
+   - Fixed `AutoWidth` and `AutoHeight` so the component repaints correctly using the calculated text positions.
 
 - 12/18/2020 (Version 2.11)
 
-   - Updated Component Installer app (Fixed call to rsvars.bat when Delphi is installed in a path containing spaces characters).
+   - Updated the Component Installer to fix calls to `rsvars.bat` when Delphi is installed in a path containing spaces.
 
 - 11/03/2020 (Version 2.10)
 
-   - Implemented new `<sup>` and `<sub>` tags.
-   - Fixed to not break line in the middle of a word when using tags inside the word.
-   - Fixed Lazarus Bullet symbol.
-   - New internal exception class.
+   - Added the `<SUP>` and `<SUB>` tags.
+   - Fixed line wrapping so a word is not split when tags appear inside it.
+   - Fixed the bullet symbol in Lazarus.
+   - Added an internal exception class.
 
 - 10/31/2020 (Version 2.9)
 
-   - Included Delphi 10.4 auto-install support.
+   - Added auto-install support for Delphi 10.4.
 
 - 10/27/2020 (Version 2.8)
 
-   - Fixed previous Delphi versions (at least on XE2, XE3, XE4 and XE5) package tag. It was causing package compilation error.
-   - Fixed the use of System.ImageList unit in Demo project because it's only available from XE8.
-   - Fixed internal .ToString conversion because is not available at some Delphi versions.
+   - Fixed the package tag for earlier Delphi versions (including XE2, XE3, XE4, and XE5) that caused compilation errors.
+   - Fixed use of the `System.ImageList` unit in the demo project, since it is available only from XE8 onward.
+   - Fixed an internal `.ToString` conversion that is unavailable in some Delphi versions.
 
 - 10/27/2020 (Version 2.7)
 
@@ -287,7 +284,7 @@
 
 - 10/26/2020 (Version 2.6 *version format reverted to original*)
 
-   - Implemented internal Version Control used by TDam component to synchronize TDzHTMLText dependency.
+   - Added internal version tracking so the TDam component can synchronize its TDzHTMLText dependency.
 
 - 10/26/2020 (Version 2.05)
 
@@ -303,7 +300,7 @@
 
 - 08/30/2020 (Version 2.3)
 
-   - Included overall align properties.
+   - Added overall alignment properties.
 
 - 08/03/2020
 
@@ -313,11 +310,11 @@
 
 - 08/02/2020
   
-   - Included donate button. Consider making a donation if the project is useful to you.
+   - Added a donation button. Consider making a donation if the project is useful to you.
 
 - 07/31/2020 (Version 2.2)
 
-   - Add a new tag `<LS>` for line spacing.
+   - Added the `<LS>` tag for line spacing.
 
 - 07/30/2020 (Version 2.1)
 
@@ -345,27 +342,27 @@
 
 - 07/27/2020 (Version 2.0)
 
-   - Refactoring in all the methods that process the tokens.
-   - Improvement in the use of memory keeping in the objects that are used for visual construction only the necessary properties. For that, the internal properties were moved to new classes.
-   - Implemented full alignment support when using tab tags.
-   - Fixed multiple space strange behavior on line break.
-   - Fixed when there was only one word on the line and the limit was less than it, which caused the word to skip the line.
-   - New tag `<float>`, allowing you to create floating panels with content in free positions. :smile: :smile: :smile:
-   - Implemented class functions to Escape and Unescape HTML text.
-   - Included `&` (`&amp;`) unescape in internal reading of HTML text.
-   - New tag `<spoiler>` and `<sdetail>`, creating closed/expanded div. :smile: :smile: :smile:
-   - TDHLinkData removed and link events signature changed!!! **It is necessary to adjust the implemented methods for compatibility.** :warning:
+   - Refactored all token-processing methods.
+   - Reduced memory use by moving internal properties into new classes and keeping only the properties needed for visual construction.
+   - Added full alignment support for tab tags.
+   - Fixed unexpected behavior with multiple spaces at line breaks.
+   - Fixed a wrapping issue where a single word wider than the line limit was skipped.
+   - Added the `<FLOAT>` tag to create floating panels at specified positions. :smile:
+   - Added class functions to escape and unescape HTML text.
+   - Added decoding of `&amp;` when reading HTML text.
+   - Added the `<SPOILER>` and `<SDETAIL>` tags to create collapsible content. :smile:
+   - Removed `TDHLinkData` and changed the link event signatures. Update your event handlers for compatibility. :warning:
    
       Removed:
-	  - property SelectedLinkID
-	  - function GetLinkData
-	  - function GetSelected
-	  
-	  Please, use new `GetSelectedLink` property and `LinkRefs` list (*there is no longer the concept of link ID!*).
+      - The `SelectedLinkID` property
+      - The `GetLinkData` function
+      - The `GetSelected` function
+
+      Use the `SelectedLink` property and the `LinkRefs` list instead. Link IDs are no longer used.
 
 - 07/15/2020
 
-   - Fixed lists bullet char for Lazarus - issue #16.
+   - Fixed list bullet characters in Lazarus (issue #16).
 
 - 07/10/2020
 
@@ -373,41 +370,41 @@
 
 - 05/24/2020
 
-   - Included HTML lists tag support (`<ul>`, `<ol>`, `<li>`)
-   - Implemented `<nbr>` tag to avoid line break when there is #13#10 sequence, because this sequence is automatically converted in HTML line break by the component.
+   - Added support for HTML list tags (`<UL>`, `<OL>`, and `<LI>`).
+   - Added the `<NBR>` tag to prevent a `#13#10` sequence from being converted into an HTML line break.
 
 - 05/03/2020
 
-   - Included vclimg.dcp reference into package
-   - Updated CompInstall to version 1.2
+   - Added a reference to `vclimg.dcp` in the package.
+   - Updated CompInstall to version 1.2.
 
 - 04/27/2020
 
-   - Changed version to 1.2
-   - Implemented OnRetrieveImgRes event to manually load images when using `<imgres>` tag.
+   - Updated the version to 1.2.
+   - Added the `OnRetrieveImgRes` event to load images manually when using `<IMGRES>`.
 
 - 04/26/2020
 
-   - Included IMGRES tag, supporting PNG resource images.
+   - Added the `<IMGRES>` tag for PNG resource images.
 
 - 04/10/2020
 
-   - Support Chinese, Japanese and Korean line break - issue #8
+   - Added Chinese, Japanese, and Korean line-breaking support (issue #8).
 
 - 03/09/2020
 
-   - Fix AutoWidth bug using incorrect component Width - issue #7
+   - Fixed an `AutoWidth` bug caused by using the wrong component width (issue #7).
 
 - 03/01/2020
 
-   - Add BeginUpdate/EndUpdate feature.
-   - Move Rebuild procedure to public session.
-   - Fix redundant call to rebuild on component bounds resized by auto-properties.
+   - Added the `BeginUpdate`/`EndUpdate` feature.
+   - Made the `Rebuild` procedure public.
+   - Removed a redundant rebuild call when auto-properties resize the component.
 
 - 02/15/2020
 
-   - Add line vertical-align property.
-   - Add image support, based on ImageList. :art:
+   - Added the line vertical-alignment property.
+   - Added image support through `TImageList`. :art:
 
 - 06/03/2019
 
@@ -415,27 +412,27 @@
 
 - 02/21/2019
 
-   - Changed events to support Link display text. :warning:
+   - Changed the events to support link display text. :warning:
 
 - 02/11/2019
 
-   - Include auto-install app
+   - Added the auto-install application.
 
 - 02/08/2019
 
-   - Component renamed. Please fully uninstall the previous version before installing this version. :warning:
+   - Renamed the component. Fully uninstall the previous version before installing this one. :warning:
    
-      *The component was renamed because of other commercial component conflict.*
+      *The component was renamed to avoid a naming conflict with another commercial component.*
 
 - 02/07/2019
 
-   - Add Win64 support (library folders changed!) :warning:
+   - Added Win64 support (library folder paths changed). :warning:
 
 </details>
 
 ## Component Description
 
-This visual component allows you to specify a formatted text in a label, using almost the same syntax used in HTML code.
+This visual component displays formatted text in a label using a syntax similar to HTML.
 
 ## Available Tags
 
@@ -456,17 +453,17 @@ This visual component allows you to specify a formatted text in a label, using a
     [maxwidth=nnn] --> Max width when using auto width (when width not specified)
     [margin[_left|_top|_right|_bottom]=nnn] --> Spacing between border line and text
     [thick[_left|_top|_right|_bottom]=nnn] --> Border line size
-    [pad[_left|_top|_right|_bottom]=nnn] --> Spacing between outter limit and border line
+    [pad[_left|_top|_right|_bottom]=nnn] --> Spacing between the outer edge and the border
     [lncolor[_left|_top|_right|_bottom]={COLOR_VALUE}] --> Border line color
     [radius=nnn] --> Corner radius of border line (when specified, thick and lncolor will not support left/top/right/bottom values)
     [color={COLOR_VALUE}] --> Color inside the border line
     [outcolor={COLOR_VALUE}] --> Color outside the border line
     [align=left|center|right] --> Horizontal overall alignment
-    [valign=top|center|bottom] --> Vertival overall alignment
+    [valign=top|center|bottom] --> Overall vertical alignment
     [fullwidth] --> Text will fill full div width. Useful when using horizontal aligns <> left.
-    [behind] --> When floating, the div will be draw behind the text, otherwise will be draw in the front of the text.
-    [holdprops] --> When entering a div, some text properties are reseted. Use "holdprops" param to keep these properties.
-      Reseted properties: Offset, Background color, Horizontal and Vertical text alignment, line and paragraph spacing, and Paragraph Indent.
+    [behind] --> For a floating div, draw it behind the text; otherwise, draw it in front of the text.
+    [holdprops] --> Some text properties are reset when entering a div. Use this parameter to preserve them.
+      Reset properties: offset, background color, horizontal and vertical text alignment, line spacing, paragraph spacing, and paragraph indent.
 
 <A[:target]></A> - Link
 <B[:off]></B> - Bold
@@ -479,7 +476,7 @@ This visual component allows you to specify a formatted text in a label, using a
 <BC:{COLOR_VALUE}></BC> - Background Color
 <H:1..6></H> - Header predefined style - font size (calculated according to component main font size) and bold style
 <STYLE:name></STYLE> - Custom style, according to CustomStyles collection property (name must be the same as Custom Style "Ident" property - case insensitive)
-<BR[:cont]> - Line Break (Use "cont" parameter to a continous line. If parameter not specified, a new paragraph will be considered)
+<BR[:cont]> - Line break (use "cont" for a continuous line; without it, a new paragraph is started)
 <NBR> - Prevent new line if used after a line break sequence
 <L></L> - Align Left
 <C></C> - Align Center
@@ -505,7 +502,7 @@ This visual component allows you to specify a formatted text in a label, using a
     coloralt = No value (specify a color to draw dual color line, otherwise it will draw a single color line)
 <VALIGN:top|center|bottom></VALIGN> - Aligning content vertically to the line
 <OFFSET:[top=123],[bottom=456]></OFFSET> - Content margin spacing
-  Offset margins are memorized if a new offset tag is specifyed without same parameter name
+  Offset values are retained when a subsequent offset tag omits a parameter.
   
 OBSOLETE TAGS:
   <T:123> - Tab - left margin offset
@@ -514,11 +511,11 @@ OBSOLETE TAGS:
   
 ----------
 
-* COLOR_VALUE - clColor(VCL)|Color(FMX)|$00GGBBRR|#AARRGGBB|#RRGGBB
+* COLOR_VALUE - clColor(VCL)|Color(FMX)|$00BBGGRR|#AARRGGBB|#RRGGBB
 * When FMX, all sizes (TPixels) use the "." notation as a decimal separator
 ```
 
-> The tags notation is case-insensitive, so you can use `<B>Text</B>` or `<b>Text</b>`.
+> Tag names are case-insensitive, so you can use `<B>Text</B>` or `<b>Text</b>`.
 
 Tags must follow the hierarchy as they were opened: 
 
@@ -529,118 +526,121 @@ Tags must follow the hierarchy as they were opened:
 
 ## Installing
 
-> If you are using Lazarus: go to the Package menu; Open Package File (.lpk); locate LazDzHTMLText.lpk; open the package; Compile it and Install it.
+> In Lazarus, open the **Package** menu, select **Open Package File (.lpk)**, locate and open `LazDzHTMLText.lpk`, then compile and install the package.
 
-### Autoinstall
+### Automatic installation
 
-1. Download Component Installer from: https://github.com/digao-dalpiaz/CompInstall/releases/latest
-2. Put **CompInstall.exe** into the component repository sources folder.
-3. Close Delphi IDE and run **CompInstall.exe** app.
+1. Download the Component Installer from [its latest release](https://github.com/digao-dalpiaz/CompInstall/releases/latest).
+2. Place **CompInstall.exe** in the component repository’s root folder.
+3. Close the Delphi IDE and run **CompInstall.exe**.
 
 ### Manual install
 
 1. Open **DzHTMLText.groupproj** project in Delphi.
-2. Choose desired platform and ensure **Release** config are selected in all packages (Design packages must be compiled in Win32 platform).
-3. Right-click at root item in the tree and choose **Build All**.
-4. Right-click at **DzHTMLTextDesign_VCL** / **DzHTMLTextDesign_FMX** and choose **Install**.
-5. Add Library Path according to the platform in Tools\Options. Example: If you are using Win32, set path = `Lib\Win32\Release`.
+2. Choose the desired platform and ensure that **Release** is selected for all packages. Design packages must be compiled for Win32.
+3. Right-click the root item in the project tree and select **Build All**.
+4. Right-click **DzHTMLTextDesign_VCL** or **DzHTMLTextDesign_FMX** and select **Install**.
+5. In **Tools > Options**, add the library path for your platform. For Win32, use `Lib\Win32\Release`.
 
-Supports Delphi XE3..Delphi 12
+Supports Delphi XE3 through Delphi 12.
 
 ## Component Properties
 
 > **TPixels** represents `Integer` in **VCL**, or `Single` in **FMX**.
 
-`AutoBreak: Boolean` = When enabled, the component automatically converts Line Break sequence into a new line. If you don't want the line break in a specific sequence, you can use the `<NBR>` tag after Line Break sequence.
+`AutoBreak: Boolean` = When enabled, the component converts line-break sequences into new lines. To prevent a specific sequence from creating a new line, place `<NBR>` after it.
 
-`AutoHeight: Boolean` = Auto set height of control when Text property changed
+`AutoHeight: Boolean` = Automatically adjusts the control height when the `Text` property changes.
 
-`AutoWidth: Boolean` = Auto set width of control when Text property changed.
-If you are using AutoWidth, the text never wraps to a new line unless a line break is specified at text or there is a value specified in MaxWidth property.
+`AutoWidth: Boolean` = Automatically adjusts the control width when the `Text` property changes. When `AutoWidth` is enabled, text does not wrap unless the text contains a line break or `MaxWidth` is set.
 
-`AutoOpenLink: Boolean` = Open links automatically on click over, without set event OnLinkClick.
+`AutoOpenLink: Boolean` = Opens a link automatically when clicked if `AutoOpenLink` is enabled and the `OnLinkClick` handler leaves `Handled` as `False`.
 
-`Borders: TDHBorders` = Defines `Left`, `Top`, `Right` and `Bottom` sub-properties, specifying the text area margins.
+`Borders: TDHBorders` = Defines the `Left`, `Top`, `Right`, and `Bottom` sub-properties, which set the text area margins.
 
-`Color: TColor` = Background color of control. In FMX environment, `Null` represents transparent background.
+`Color` = Background color of the control. In FMX, `Null` represents a transparent background.
 
 `CustomStyles: TDHHeaderStyles` = Collection of header styles to use with tag `<H:ident>`, where `ident` is Ident property of a header style in collection list.
 
 `Font: TFont` = Determines the base font. When no tag is specified on text, this base font is used.
 
-`FullWidth: Boolean` = Text will fill full div width. Useful when using horizontal aligns <> left.
+`FullWidth: Boolean` = Makes the text fill the full width of the div. Useful with horizontal alignment other than left.
 
-`Images: TCustomImageList` = When using `<img>` tag, you should set this property to specify the ImageList where the images are stored. In FMX environment, this property is only available using Delphi XE8 or higher.
+`Images: TCustomImageList` = Image list used by the `<IMG>` tag. In FMX, this property is available only with Delphi XE8 or later.
 
-`LineCount: Integer` = Returns the total lines of text, according to the bounds of control. This property is read-only.
+`LineCount: Integer` = Total number of text lines within the control bounds. Read-only.
 
-`Lines: TStrings` = The text you want to show at label control. You can use `<BR>` tag to break lines. The default Line Break sequence breaks lines either when AutoBreak property is enabled.
+`Lines: TStrings` = Text displayed by the label. Use `<BR>` to insert a line break. Line-break sequences in the text are converted into line breaks when `AutoBreak` is enabled.
 
-`LineSpacing: TPixels` = Specify the default line spacing in overall text. You can use `<LS>` tag to determine line spacing at specific lines.
+`LineSpacing: TPixels` = Default line spacing for the text. Use `<LS>` to set line spacing for specific lines.
 
 `LineHorzAlign: TDHHorzAlign (haLeft, haCenter, haRight, haJustify)` = Allows you to specify the horizontal alignment of each element in the line. Default is `haLeft`.
 
-`LineVertAlign: TDHVertAlign (vaTop, vaCenter, vaBottom)` = Allows you to specify the vertical alignment of each element in the line. This property only take effects when the elements have different heights at same line. Default is `vaTop`.
+`LineVertAlign: TDHVertAlign (vaTop, vaCenter, vaBottom)` = Sets the vertical alignment of each element on a line. This property only takes effect when elements on the same line have different heights. Default is `vaTop`.
 
-`ListLevelPadding: TPixels` = Determines the width of each list level in pixels, when using HTML list tags.
+`ListLevelPadding: TPixels` = Width in pixels of each list level when using HTML list tags.
 
-`MaxWidth: TPixels` = Specify the maximum width of text, when using AutoWidth property.
+`MaxWidth: TPixels` = Maximum text width when `AutoWidth` is enabled.
 
 `Offset: TDHOffset` = Sets Top and Bottom offset (spacing in Pixels) for each line. When using `<offset>` tag, it will replace this setting, according to the specified attribute (top and/or bottom).
 
-`OverallHorzAlign: TDHHorzAlign (haLeft, haCenter, haRight, haJustify)` = Determines overall text horizontal alignment. This property only take effects if `AutoWidth` is false. Note: haJustify not available for overall align.
+`OverallHorzAlign: TDHHorzAlign (haLeft, haCenter, haRight, haJustify)` = Determines overall text horizontal alignment. This property only takes effect when `AutoWidth` is disabled. Note: `haJustify` is not available for overall alignment.
 
-`OverallVertAlign: TDHVertAlign (vaTop, vaCenter, vaBottom)` = Determines overall text vertical alignment. This property only take effects if `AutoHeight` is false.
+`OverallVertAlign: TDHVertAlign (vaTop, vaCenter, vaBottom)` = Determines overall text vertical alignment. This property only takes effect when `AutoHeight` is disabled.
 
 `ParagraphCount: Integer` = Returns the total paragraphs of text. This property is read-only.
 
 `ParagraphIndent: TPixels` = Default left margin of a new paragraph.
 
-`ParagraphSpacing: TPixels` = Specify the default paragraph spacing in overall text. The paragraph spacing is added to original line spacing. You can use `<LS>` tag to determine paragraph spacing at specific lines.
+`ParagraphSpacing: TPixels` = Default paragraph spacing. It is added to the line spacing. Use `<LS>` to set paragraph spacing for specific lines.
 
-`RightToLeftText: Boolean` = Enables Right-to-left text notation.
+`GeneratePlainText: Boolean` (public) = Enables generation of plain text from the component's text.
 
-`StyleLinkNormal: TDHStyleLinkProp` = Properties to format a link when is not selected by mouse.
+`PlainText: TStringBuilder` (public, read-only) = Generated plain text. Set `GeneratePlainText` to `True` before rebuilding the text to populate this property.
 
-`StyleLinkHover: TDHStyleLinkProp` = Properties to format a link when is selected by mouse.
+`RightToLeftText: Boolean` = Enables right-to-left text layout.
 
-`SyntaxErrors: TDHSyntaxErrorList` (public) = List of syntax errors. Right click on component and choose "Show Syntax Errors" at design time to show syntax errors. **When any syntax error, at design time the border of the component will be draw with red color.**
+`StyleLinkNormal: TDHStyleLinkProp` = Formatting properties for a link when the mouse is not over it.
 
-`Text: string` (public) = This property is a shortcut to `Lines` property. At run-time, you can read and write this property directly, but the component will store the text at `Lines` property.
+`StyleLinkHover: TDHStyleLinkProp` = Formatting properties for a link when the mouse is over it.
+
+`SyntaxErrors: TDHSyntaxErrorList` (public) = List of syntax errors. At design time, right-click the component and select **Show Syntax Errors** to view them. The component border is drawn in red when syntax errors are present.
+
+`Text: string` (public) = Shortcut for the `Lines` property. You can read and write it at runtime; the component stores the text in `Lines`.
 
 `TextHeight: TPixels` = Returns the total text height. This property is read-only.
 
 `TextWidth: TPixels` = Returns the total text width. This property is read-only.
 
-`Transparent: Boolean` (only in VCL) = Enables component transparency. **Warning: When using with links, it will cause flickering when redrawing component.**
+`Transparent: Boolean` (VCL only) = Enables component transparency. **With links, repainting may flicker.**
 
 ## Events
 
 ```delphi
 procedure OnLinkEnter(Sender: TObject; Link: TDHBaseLink);
 ```
-This event is fired when the mouse enters a link area
+Fires when the mouse enters a link area.
 
 ```delphi
 procedure OnLinkLeave(Sender: TObject; Link: TDHBaseLink);
 ```
-This event is fired when the mouse leaves a link area
+Fires when the mouse leaves a link area.
 
 ```delphi
 procedure OnLinkClick(Sender: TObject; Link: TDHBaseLink; var Handled: Boolean);
 ```
-This event is fired when a link is left-clicked by the mouse. You can use Handled var to by-pass the AutoOpenLink property (the handled value is False at method start).
+Fires when the user left-clicks a link. Set `Handled` to `True` to prevent the `AutoOpenLink` behavior; it is `False` when the handler begins.
 
 ```delphi
 procedure OnLinkRightClick(Sender: TObject; Link: TDHBaseLink; var Handled: Boolean);
 ```
-This event is fired when a link is right-clicked by the mouse. You can use Handled var to by-pass the AutoOpenLink property (the handled value is False at method start).
+Fires when the user right-clicks a link. Set `Handled` to `True` to prevent the `AutoOpenLink` behavior; it is `False` when the handler begins.
 
 ```delphi
 procedure OnRetrieveImgRes(Sender: TObject; const ResourceName: string; Picture: TAnyPicture; var Handled: Boolean);
 ```
-If you are using `<imgres>` tag, this event will fire on every image tag, allowing you to manually load a image from anywhere, in any image format, assigning it to Picture object. Be sure to set `Handled := True` when you manually load an image.
-*Not using this event causes the component to automatically load the image from application resources by name, and must be in PNG format when using VCL environment. In FMX environment you can use any image format supported by Delphi.*
+When the `<IMGRES>` tag is used, this event fires for each image and lets you load an image from any source and supported format by assigning it to `Picture`. Set `Handled := True` after loading the image.
+*If this event is not assigned, the component loads the image by name from the application resources. In VCL, the resource must be a PNG; in FMX, any image format supported by Delphi can be used.*
 
 Example:
 
@@ -669,27 +669,27 @@ end;
 ```delphi
 function IsLinkHover: Boolean;
 ```
-This function returns true when the mouse is over a link
+Returns `True` when the mouse is over a link.
 
 ```delphi
-function SelectedLink: TDHBaseLink;
+property SelectedLink: TDHBaseLink;
 ```
-This function returns the object of the selected link. A link is selected when the mouse is over it. If there is no link selected, this property is `nil`.
+Returns the selected link object. A link is selected when the mouse is over it; if no link is selected, this property is `nil`.
 
 ```delphi
 procedure Rebuild;
 ```
-This method rebuilds all internal text elements to get component ready to paint. Call this method if you want to get some calculated property, like TextWidth and TextHeight. Otherwise, you don't need to call this procedure directly.
+Rebuilds the internal text elements so the component is ready to paint. Call it before reading calculated properties such as `TextWidth` and `TextHeight`; otherwise, you usually do not need to call it directly.
 
 ```delphi
 procedure BeginUpdate;
 ```
-Increments internal update semaphore, so while reference counting is bigger than zero, the component will not repaint automatically when the properties are changed, like changing Text or Font property.
+Increments the internal update counter. While the counter is greater than zero, property changes such as changes to `Text` or `Font` do not trigger an automatic repaint.
 
 ```delphi
 procedure EndUpdate(ForceRepaint: Boolean = True);
 ```
-Decrements internal update semaphore, so when reference counting is zero, if `ForceRepaint` parameter is True, then the component will repaint the HTML Text.
+Decrements the internal update counter. When it reaches zero, the component repaints the text if `ForceRepaint` is `True`.
 
 *BeginUpdate/EndUpdate example:*
 ```delphi
@@ -707,9 +707,9 @@ end;
 
 ## Link Reference Tag
 
-There are two ways to use link tag:
+There are two ways to use the link tag:
 
-1. Declaring internal link and the text do display:
+1. Specify a link target and the text to display:
 
    `<a:www.google.com>Open Google Search</a>`
 
@@ -721,13 +721,13 @@ There are two ways to use link tag:
 
    *This will display: www.google.com*
 
-> You can use any text as internal link code. Then you can handle this code at *link events*, reading `Link` parameter.
+> You can use any text as the link target. Read the `Link` parameter in a *link event* to handle that target.
 
 > Do not use link tags (`<a>`, `<spoiler>`, `<sdetail>`) inside a `<a>` tag!
 
 ## Spoiler Tag
 
-This tag allows you to create a link and a detail div, where the detail is automatically expanded or collapsed when the mouse clicks on the link.
+This tag creates a link and a detail div. Clicking the link expands or collapses the detail.
 
 To create the spoiler link: `<spoiler:name>This is the spoiler link text</spoiler>`
 
@@ -735,19 +735,19 @@ To create the detail div: `<sdetail:name>This is the detail div that will be exp
 
 The spoiler name is **case insensitive**.
 
-> You can handle spoiler link at *link events*. It's possible to bypass expand/collapse behavior using `Handled` property.
+> You can handle spoiler links in *link events*. Set `Handled` to bypass the expand/collapse behavior.
 
 > You can use another spoilers inside a spoiler detail div.
 
-> It's allowed to create multiple links pointing to a single detail div, and it's allowed to create a single link pointing to multiple detail divs.
+> Multiple links can point to one detail div, and one link can point to multiple detail divs.
 
 > Do not use link tags (`<a>`, `<spoiler>`, `<sdetail>`) inside a `<spoiler>` tag!
 
 ## Link object
 
-**TDHBaseLink has two child classes possible:**
-- TDHLinkRef: It's a link created by `<a>` tag.
-- TDHSpoiler: It's a spoiler created by `<spoiler>` tag.
+**`TDHBaseLink` has two possible child classes:**
+- `TDHLinkRef`: A link created by the `<A>` tag.
+- `TDHSpoiler`: A spoiler created by the `<SPOILER>` tag.
 
 **Properties:**
 
@@ -767,7 +767,7 @@ The spoiler name is **case insensitive**.
 
 **Link events**
 
-You can retrieve this object using OnLinkClick / OnLinkRightClick / OnLinkEnter / OnLinkLeave events. Also you can call `GetSelectedLink` or reading `LinkRefs` and `Spoilers` lists.
+You can access this object through the `OnLinkClick`, `OnLinkRightClick`, `OnLinkEnter`, and `OnLinkLeave` events. You can also read the `SelectedLink` property or the `LinkRefs` and `Spoilers` lists.
 
 ## Image Tag
 
@@ -800,18 +800,18 @@ outcolor=clLime
 ><bc:clYellow>Some text inside a div</bc></div>
 ```
 
-The component is based in Div areas. This mean the main area of component is a Div, and you can insert sub divs, and another divs inside divs, and so on. The div tag allows you to work with alignment, colors, borders, margin, and you can even make a table using multiple divs.
+The component is built around div areas. Its main area is a div, and you can nest additional divs inside it. The div tag supports alignment, colors, borders, and margins; you can also create tables by arranging multiple divs.
 
-The div tag may be floating, using specific X and Y position, or docked to the current text, when not specifying any position.
+A div can float at specified X and Y coordinates or be placed inline with the current text when no position is specified.
 
-Please, refer to all possible parameters in [Available tags](#available-tags).
+See [Available Tags](#available-tags) for all supported parameters.
 
 ## Tab Tag
 
 There are two **tab** tags you can use:
 
-- `<t:nnn>` = Allow you to positioning text exactly on "nnn" position in pixels starting on the left border of component. If the text wraps to a new line, it will be return aligned at left border of component.
-- `<tf:nnn>` = The same as above, but if the text wraps to a new line, it will be aligned in the same position as the first line which the tab started. This tag will produce a better visual text alignment.
+- `<T:nnn>` = Positions text at pixel offset `nnn` from the component’s left edge. If the text wraps, the next line aligns with the component’s left edge.
+- `<TF:nnn>` = Works like `<T:nnn>`, but wrapped lines align with the first line after the tab.
 
 ## Literal tag character
 
@@ -828,46 +828,44 @@ class function EscapeTextToHTML(const aText: string): string;
 class function UnescapeHTMLToText(const aHTML: string): string;
 ```
 
-> As this component is not a complete HTML language debugger, there is no need to escape the other special characters. Therefore, for characters such as accentuation, for example, or other signs, you must use them normally.
+> This component does not implement the full HTML standard. You only need to escape the characters listed above; type accented letters and other characters directly.
 
 ## Chinese/Japanese/Korean line break
 
-If you have component width smaller than your text, then it will break to a new line according to some specific chars.
-These chars are: ` ` (space), `\` and `/`. The bars are considered as word break because if you type some path, for example, then should be a way to split this path into a new line if it was too big.
+When the component is narrower than the text, it wraps at certain characters.
+These characters are spaces, backslashes (`\`), and forward slashes (`/`). Slashes are treated as word-break points so long paths can wrap onto a new line.
 
-When you type Chinese, Japanese or Korean characters, this behavior is quite different. In this case, the component will break lines considering any char as a complete word.
+For Chinese, Japanese, and Korean text, the component can break lines between any characters.
 
 ## Auto Scaling
 
 ### VCL (Delphi and Lazarus)
 
-All measurements will be calculated based on the Design DPI (always 96 pixels per inch), and applied to the current Monitor DPI. Example: if you specified a tab width as 60 pixels, at 96 DPI, when displaying the text on a 120 DPI monitor, the tab width will be larger (75 pixels).
+Measurements are based on a design DPI of 96 pixels per inch and scaled to the current monitor DPI. For example, a 60-pixel tab at 96 DPI is scaled to 75 pixels on a 120-DPI monitor.
 
-For automatic scaling by DPI to work correctly, it is necessary to use Windows 8.1 or higher, and Delphi 10 or higher, or Lazarus.
-If using Delphi previous version, the scaling will be disabled.
-If using Windows previous version, the scaling will be based on the default monitor DPI, and not on application current monitor.
+For DPI scaling to work correctly, use Windows 8.1 or later with Delphi 10 or later, or use Lazarus.
+With earlier Delphi versions, scaling is disabled.
+On earlier Windows versions, scaling uses the default monitor DPI rather than the DPI of the monitor where the application is running.
 
 ### FMX
 
-In FMX environment, auto scaling is controled by Fire Monkey framework, automatically scaling the entire form layout and its components.
+In FMX, the FireMonkey framework automatically scales the form layout and its components.
 
 ## Color Notation
 
-When using tags like `<fc:color>` or `<bc:color>`, you can specify these color notation options:
+For tags such as `<FC:color>` and `<BC:color>`, you can use these color formats:
 
-- VCL Style: `$00BBGGRR`, where BB=Blue Color, GG=Green Color, RR=Red Color.
-- VCL Literal: `clColor` -> example: clBlack, or clWindowText.
-- FMX Style: `#AARRGGBB`, where AA=Alpha Chanel, RR=Red, GG=Green, BB=Blue (when using in VCL, alpha channel only supports `FF` value).
-- FMX Literal: `Color` -> example: Black (FMX TAlphaColor does not support system colors).
-- HTML Style: `#RRGGBB`, where RR=Red, GG=Green, BB=Blue (when using in FMX, alpha channel will be set to `FF` - solid).
+- VCL format: `$00BBGGRR`, where `BB` is blue, `GG` is green, and `RR` is red.
+- VCL constant: `clColor`, such as `clBlack` or `clWindowText`.
+- FMX format: `#AARRGGBB`, where `AA` is alpha, `RR` is red, `GG` is green, and `BB` is blue. In VCL, the alpha channel only supports `FF`.
+- FMX constant: a color name such as `Black`. `TAlphaColor` does not support system colors.
+- HTML format: `#RRGGBB`, where `RR` is red, `GG` is green, and `BB` is blue. In FMX, the alpha channel is set to `FF` (opaque).
 
-You can specify VCL notation when using FMX component, or even using FMX notation when using VCL component. The same for HTML notation.
+You can use VCL, FMX, or HTML color notation with either component type.
 
 ## Formatted Message Dialog Component
 
-Please, take a look at my Message Dialogs Component that uses this HTML Component to display formatted messages. The component will make much more easy to manage your application messages.
-
-https://github.com/digao-dalpiaz/Dam
+See my [message dialog component](https://github.com/digao-dalpiaz/Dam), which uses this HTML component to display formatted messages and simplify message handling in your application.
 
 Message Dialog Example:
 
@@ -875,9 +873,9 @@ Message Dialog Example:
 
 ## Donate
 
-This project has been developed by several years, and I am trying to continuously updating it. To do that, I need to stop other projects, to make time.
+I have worked on this project for several years and continue to maintain it, which takes time away from my other projects.
 
-If you like this work and it's useful to you, consider to contribute, so I can spend more time to enhance the code and functionalities.
+If you find this project useful, please consider contributing so I can spend more time improving the code and adding features.
 
 [![](https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=623699KF25VZY&item_name=GitHub+Digao+Dalpiaz&currency_code=USD&source=url)
 
