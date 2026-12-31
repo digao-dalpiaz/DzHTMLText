@@ -350,10 +350,19 @@ type
     FFontColor: TAnyColor;
     {$ELSE}
     FTransparent: Boolean;
+    // Reused by opaque VCL paints while the control keeps the same dimensions.
+    FPaintBuffer: TAnyBitmap;
     {$ENDIF}
 
     {$IFDEF USE_IMGLST}
     FImages: TCustomImageList;
+    {$IF Defined(VCL) and Defined(DCC)}
+    // Cached icons avoid recreating native icon handles for every image on every paint.
+    FImageIcons: TDictionary<Integer, TIcon>;
+    FImageChangeLink: TChangeLink;
+    procedure ImageListChanged(Sender: TObject);
+    procedure ClearImageIconCache;
+    {$ENDIF}
     {$ENDIF}
 
     FOnRetrieveImgRes: TDHEvRetrieveImgRes;
@@ -850,6 +859,11 @@ end;
 constructor TDzHTMLText.Create(AOwner: TComponent);
 begin
   inherited;
+  {$IF Defined(VCL) and Defined(DCC) and Defined(USE_IMGLST)}
+  FImageIcons := TDictionary<Integer, TIcon>.Create;
+  FImageChangeLink := TChangeLink.Create;
+  FImageChangeLink.OnChange := ImageListChanged;
+  {$ENDIF}
   {$IFDEF VCL}
   UpdateTransparentFlag;
   {$ENDIF}
@@ -908,6 +922,14 @@ begin
   LSpoiler.Free;
   LError.Free;
   FPlainText.Free;
+  {$IFDEF VCL}
+  FPaintBuffer.Free;
+  {$ENDIF}
+  {$IF Defined(VCL) and Defined(DCC) and Defined(USE_IMGLST)}
+  ClearImageIconCache;
+  FImageIcons.Free;
+  FImageChangeLink.Free;
+  {$ENDIF}
   inherited;
 end;
 
@@ -918,7 +940,13 @@ begin
   if Operation = opRemove then
   begin
     {$IFDEF USE_IMGLST}
-    if AComponent = FImages then FImages := nil;
+    if AComponent = FImages then
+    begin
+      {$IF Defined(VCL) and Defined(DCC)}
+      ClearImageIconCache;
+      {$ENDIF}
+      FImages := nil;
+    end;
     {$ENDIF}
   end;
 end;
@@ -936,13 +964,43 @@ procedure TDzHTMLText.SetImages(const Value: TCustomImageList);
 begin
   if Value <> FImages then
   begin
+    {$IF Defined(VCL) and Defined(DCC)}
+    if Assigned(FImages) then FImages.UnRegisterChanges(FImageChangeLink);
+    ClearImageIconCache;
+    {$ENDIF}
     FImages := Value;
     if FImages <> nil then
+    begin
       FImages.FreeNotification(Self);
+      {$IF Defined(VCL) and Defined(DCC)}
+      FImages.RegisterChanges(FImageChangeLink);
+      {$ENDIF}
+    end;
 
     BuildAndPaint;
   end;
 end;
+
+{$IF Defined(VCL) and Defined(DCC)}
+procedure TDzHTMLText.ClearImageIconCache;
+var
+  Icon: TIcon;
+begin
+  if Assigned(FImageIcons) then
+  begin
+    // TDictionary does not own its values, so release each icon before clearing the map.
+    for Icon in FImageIcons.Values do Icon.Free;
+    FImageIcons.Clear;
+  end;
+end;
+
+procedure TDzHTMLText.ImageListChanged(Sender: TObject);
+begin
+  // Image indices may now refer to different pixels or image settings.
+  ClearImageIconCache;
+  Modified([mfPaint]);
+end;
+{$ENDIF}
 {$ENDIF}
 
 procedure TDzHTMLText.Loaded;
@@ -1001,6 +1059,9 @@ end;
 
 procedure TDzHTMLText.OnLinesChange(Sender: TObject);
 begin
+  {$IF Defined(VCL) and Defined(DCC) and Defined(USE_IMGLST)}
+  ClearImageIconCache;
+  {$ENDIF}
   LSpoiler.Clear;
   BuildAndPaint;
 end;
@@ -1215,6 +1276,7 @@ begin
   if Value <> FTransparent then
   begin
     FTransparent := Value;
+    if FTransparent then FreeAndNil(FPaintBuffer);
 
     UpdateTransparentFlag;
     Modified([mfPaint]);
@@ -1284,9 +1346,7 @@ end;
 
 procedure TDzHTMLText.ExecPaint;
 var
-{$IFDEF VCL}
-  B: TAnyBitmap;
-{$ELSE}
+{$IFDEF FMX}
   State: TCanvasSaveState;
 {$ENDIF}
 begin
@@ -1295,15 +1355,13 @@ begin
     CanvasProcess(Canvas)
   else
   begin
-    //Using internal bitmap as a buffer to reduce flickering
-    B := TAnyBitmap.Create;
-    try
-      B.SetSize(Width, Height);
-      CanvasProcess(B.Canvas);
-      Canvas.Draw(0, 0, B);
-    finally
-      B.Free;
-    end;
+    if (Width <= 0) or (Height <= 0) then Exit;
+    // Allocate once and resize only when the control size changes.
+    if not Assigned(FPaintBuffer) then FPaintBuffer := TAnyBitmap.Create;
+    if (FPaintBuffer.Width <> Width) or (FPaintBuffer.Height <> Height) then
+      FPaintBuffer.SetSize(Width, Height);
+    CanvasProcess(FPaintBuffer.Canvas);
+    Canvas.Draw(0, 0, FPaintBuffer);
   end;
   {$ELSE}
   //In FMX, Paint method calls BeginScene/EndScene automatically,
@@ -1346,6 +1404,8 @@ begin
     {$ENDIF}
       C.Brush.Color := Color;
 
+    // Ensure the reused buffer is fully repainted, including areas without text.
+    C.Brush.Style := bsSolid;
     C.FillRect(ClientRect);
   end;
   {$ENDIF}
@@ -1567,13 +1627,22 @@ begin
       {$IFDEF FPC}
       FImages.StretchDraw(C, W.ImageIndex, R);
       {$ELSE}
-      Icon := TIcon.Create;
-      try
-        FImages.GetIcon(W.ImageIndex, Icon);
-        DrawIconEx(C.Handle, R.Left, R.Top, Icon.Handle, R.Width, R.Height, 0, 0, DI_NORMAL); //Windows only
-      finally
-        Icon.Free;
+      // Cache by image index; the image-list change link and text changes clear this cache.
+      if not FImageIcons.TryGetValue(W.ImageIndex, Icon) then
+      begin
+        Icon := TIcon.Create;
+        try
+          FImages.GetIcon(W.ImageIndex, Icon);
+          if Icon.Empty then Exit;
+          FImageIcons.Add(W.ImageIndex, Icon);
+          Icon := nil;
+        finally
+          Icon.Free;
+        end;
+        FImageIcons.TryGetValue(W.ImageIndex, Icon);
       end;
+      if Assigned(Icon) then
+        DrawIconEx(C.Handle, R.Left, R.Top, Icon.Handle, R.Width, R.Height, 0, 0, DI_NORMAL); //Windows only
       {$ENDIF}
     {$ENDIF}
   end;

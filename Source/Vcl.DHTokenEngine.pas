@@ -2109,8 +2109,12 @@ begin
   OriginalProps := Props;
 
   Props := QueueProps;
-  ProcessSpecificObjects(QueueVisualItems);
-  Props := OriginalProps;
+  try
+    // Restore the active properties even if queued-item processing raises an exception.
+    ProcessSpecificObjects(QueueVisualItems);
+  finally
+    Props := OriginalProps;
+  end;
 end;
 
 procedure TDHBuilder.ProcessOneObject(Item: TDHPreVisualItem);
@@ -2132,6 +2136,10 @@ var
   Line: TDHDivAreaLine;
   Item: TDHPreVisualItem;
   PrevSpaceRemoved: Boolean;
+  {$IFNDEF FPC}
+  OwnedItems: Boolean;
+  Index: Integer;
+  {$ENDIF}
 begin
   PrevSpaceRemoved := False;
 
@@ -2160,6 +2168,7 @@ begin
     end;
   end;
 
+ {$IFDEF FPC}
   while List.Count>0 do
   begin
     Item := List.First;
@@ -2178,6 +2187,35 @@ begin
     Item.Position.Offset(0, Item.Offset.Top);
     CurrentDiv.Point.Offset(Item.Size.Width, 0);
   end;
+ {$ELSE}
+  // Keep the list contents in order without shifting the remaining array-backed entries.
+  // Temporarily disable ownership because each item is moved to the destination line.
+  OwnedItems := List.OwnsObjects;
+  List.OwnsObjects := False;
+  try
+    for Index := 0 to List.Count - 1 do
+    begin
+      Item := List[Index];
+      if not PrevSpaceRemoved and Line.Continuous and Item.IsSpace and (Line.Items.Count=0) then
+      begin
+        // Remove skipped items from the source list before freeing them.
+        List[Index] := nil;
+        Item.Free;
+        Continue;
+      end;
+
+      Line.Items.Add(Item);
+      // The destination line now owns this item.
+      List[Index] := nil;
+      Item.Position := CurrentDiv.Point;
+      Item.Position.Offset(0, Item.Offset.Top);
+      CurrentDiv.Point.Offset(Item.Size.Width, 0);
+    end;
+    List.Clear;
+  finally
+    List.OwnsObjects := OwnedItems;
+  end;
+ {$ENDIF}
 end;
 
 procedure TDHBuilder.SendObjectsToComponent(DivArea: TDHDivArea);
