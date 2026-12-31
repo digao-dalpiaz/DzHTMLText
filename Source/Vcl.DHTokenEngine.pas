@@ -907,18 +907,23 @@ begin
   IgnoreScale := False;
 
   {$IFDEF USE_IMGLST}
-  if Assigned(Lb.Images) then
-  begin
-    {$IFDEF FMX}
-    with Lb.Images.Destination[ImageIndex].Layers[0].SourceRect do
-      Size := TAnySize.Create(Width, Height);
-    {$ELSE}
-    Size := TAnySize.Create(Lb.Images.Width, Lb.Images.Height);
-      {$IF Defined(DCC) and (CompilerVersion >= 34)} //Delphi 10.4 Sydney
-      if Lb.Images.IsScaled then IgnoreScale := True; //imagelist already scaled
-      {$ENDIF}
+  // An unavailable image has no layout size. Never pass an uninitialized
+  // Size to the builder, and validate both ends of the index range.
+  if not Assigned(Lb.Images) or (ImageIndex < 0) then Exit;
+  {$IFDEF FMX}
+  if ImageIndex >= Lb.Images.Destination.Count then Exit;
+  if Lb.Images.Destination[ImageIndex].Layers.Count = 0 then Exit;
+  with Lb.Images.Destination[ImageIndex].Layers[0].SourceRect do
+    Size := TAnySize.Create(Width, Height);
+  {$ELSE}
+  if ImageIndex >= Lb.Images.Count then Exit;
+  Size := TAnySize.Create(Lb.Images.Width, Lb.Images.Height);
+    {$IF Defined(DCC) and (CompilerVersion >= 34)} //Delphi 10.4 Sydney
+    if Lb.Images.IsScaled then IgnoreScale := True; //imagelist already scaled
     {$ENDIF}
-  end;
+  {$ENDIF}
+  {$ELSE}
+  Exit;
   {$ENDIF}
 
   if not IgnoreScale then

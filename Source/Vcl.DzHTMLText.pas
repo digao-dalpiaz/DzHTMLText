@@ -947,6 +947,10 @@ begin
       ClearImageIconCache;
       {$ENDIF}
       FImages := nil;
+      // Rebuild on the next paint so the removed image list cannot leave
+      // stale image dimensions in the cached layout.
+      FirstRebuild := False;
+      if not (csDestroying in ComponentState) then Modified([mfPaint]);
     end;
     {$ENDIF}
   end;
@@ -967,6 +971,7 @@ procedure TDzHTMLText.SetImages(const Value: TCustomImageList);
 begin
   if Value <> FImages then
   begin
+    if Assigned(FImages) then FImages.RemoveFreeNotification(Self);
     {$IF Defined(VCL) and Defined(DCC)}
     if Assigned(FImages) then FImages.UnRegisterChanges(FImageChangeLink);
     ClearImageIconCache;
