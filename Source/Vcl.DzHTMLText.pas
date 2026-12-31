@@ -398,6 +398,7 @@ type
     {$ENDIF}
     {$ENDIF}
 
+    procedure SetGeneratePlainText(const Value: Boolean);
     procedure OnLinesChange(Sender: TObject);
     procedure SetLines(const Value: TStrings);
     function GetText: string;
@@ -496,7 +497,7 @@ type
     procedure SetParent(AParent: TWinControl); override;
     {$ENDIF}
   public
-    property GeneratePlainText: Boolean read FGeneratePlainText write FGeneratePlainText;
+    property GeneratePlainText: Boolean read FGeneratePlainText write SetGeneratePlainText;
     property PlainText: TStringBuilder read FPlainText;
 
     property Spoilers: TDHSpoilerList read LSpoiler;
@@ -1061,6 +1062,15 @@ begin
   begin
     FMaxWidth := Value;
 
+    Modified([mfBuild]);
+  end;
+end;
+
+procedure TDzHTMLText.SetGeneratePlainText(const Value: Boolean);
+begin
+  if (Value <> FGeneratePlainText) then
+  begin
+    FGeneratePlainText := Value;
     Modified([mfBuild]);
   end;
 end;

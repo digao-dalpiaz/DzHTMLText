@@ -474,7 +474,7 @@ type
     procedure ReadTokens;
     function ProcessTag(const Tag: string): string;
     procedure ProcessChildrenTokens(Block: TDHTokenBlock);
-    procedure SendObjectsToComponent(DivArea: TDHDivArea);
+    procedure SendObjectsToComponent(DivArea: TDHDivArea; IncludeLastLineBreak: Boolean = True);
     procedure CheckAlign(Item: TDHPreVisualItem; Line: TDHDivAreaLine; DivArea: TDHDivArea);
 
     procedure ApplyLineMargin;
@@ -2223,7 +2223,7 @@ begin
  {$ENDIF}
 end;
 
-procedure TDHBuilder.SendObjectsToComponent(DivArea: TDHDivArea);
+procedure TDHBuilder.SendObjectsToComponent(DivArea: TDHDivArea; IncludeLastLineBreak: Boolean);
 var
   PDiv: TAnyPoint;
   Item: TDHPreVisualItem;
@@ -2240,7 +2240,7 @@ var
     Item.VisualObject := nil;
 
     if Item.SelfDiv<>nil then
-      SendObjectsToComponent(Item.SelfDiv);
+      SendObjectsToComponent(Item.SelfDiv, False);
   end;
 
   procedure ProcessFloatingDivs(Behind: Boolean);
@@ -2271,7 +2271,7 @@ begin
 
   ProcessFloatingDivs(True);
 
-  WrPlainText := Lb.GeneratePlainText and (DivArea = MainDiv);
+  WrPlainText := Lb.GeneratePlainText;
 
   for I := 0 to DivArea.Lines.Count-1 do
   begin
@@ -2335,7 +2335,8 @@ begin
       DoItem;
     end;
 
-    if WrPlainText then Lb.PlainText.Append(sLineBreak);
+    if WrPlainText and (IncludeLastLineBreak or (I < DivArea.Lines.Count - 1)) then
+      Lb.PlainText.Append(sLineBreak);
   end;
 
   ProcessFloatingDivs(False);
