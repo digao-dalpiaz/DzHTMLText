@@ -354,17 +354,6 @@ type
     FPaintBuffer: TAnyBitmap;
     {$ENDIF}
 
-    {$IFDEF USE_IMGLST}
-    FImages: TCustomImageList;
-    {$IF Defined(VCL) and Defined(DCC)}
-    // Cached icons avoid recreating native icon handles for every image on every paint.
-    FImageIcons: TDictionary<Integer, TIcon>;
-    FImageChangeLink: TChangeLink;
-    procedure ImageListChanged(Sender: TObject);
-    procedure ClearImageIconCache;
-    {$ENDIF}
-    {$ENDIF}
-
     FOnRetrieveImgRes: TDHEvRetrieveImgRes;
 
     FFullWidth: Boolean;
@@ -397,6 +386,17 @@ type
 
     FGeneratePlainText: Boolean;
     FPlainText: TStringBuilder;
+
+    {$IFDEF USE_IMGLST}
+    FImages: TCustomImageList;
+    {$IF Defined(VCL) and Defined(DCC)}
+    // Cached icons avoid recreating native icon handles for every image on every paint.
+    FImageIcons: TDictionary<Integer, TIcon>;
+    FImageChangeLink: TChangeLink;
+    procedure ImageListChanged(Sender: TObject);
+    procedure ClearImageIconCache;
+    {$ENDIF}
+    {$ENDIF}
 
     procedure OnLinesChange(Sender: TObject);
     procedure SetLines(const Value: TStrings);
