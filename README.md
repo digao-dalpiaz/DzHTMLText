@@ -44,6 +44,7 @@
    - Improved queued visual-item processing for long sequences containing only punctuation (#113).
    - Reuse the VCL bitmap buffer for opaque painting and repaint its background on every frame (#113).
    - Cache VCL image-list icons and clear the cache when the text or image list changes (#113).
+   - Fixed VCL layout rebuilding on every paint, which could repeatedly trigger `OnRetrieveImgRes` for unchanged content (#110).
 
 - 01/23/2026 (Version 6.13)
 
