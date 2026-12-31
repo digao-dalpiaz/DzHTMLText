@@ -558,7 +558,7 @@ Supports Delphi XE3 through Delphi 12.
 
 `Borders: TDHBorders` = Defines the `Left`, `Top`, `Right`, and `Bottom` sub-properties, which set the text area margins.
 
-`Color` = Background color of the control. In FMX, `Null` represents a transparent background.
+`Color: TAnyColor` = Background color of the control (`TColor` in VCL and `TAlphaColor` in FMX). In FMX, `Null` represents a transparent background.
 
 `CustomStyles: TDHHeaderStyles` = Collection of header styles to use with tag `<H:ident>`, where `ident` is Ident property of a header style in collection list.
 
