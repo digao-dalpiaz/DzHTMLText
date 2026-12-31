@@ -39,6 +39,12 @@
 
 ## What's New
 
+- 12/31/2026 (Version 6.14)
+
+   - Improve queued visual-item processing for long punctuation-only sequences (#113).
+   - Reuse the VCL opaque-paint bitmap buffer and repaint its background on each frame (#113).
+   - Cache VCL image-list icons and clear the cache when the text or image list changes (#113).
+
 - 01/23/2026 (Version 6.13)
 
    - Fix line break detection for Android platform.
