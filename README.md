@@ -7,7 +7,7 @@
 # DzHTMLText
 ## HTML label component for Delphi and Lazarus
 
-![Delphi Supported Versions](https://img.shields.io/badge/Delphi%20Supported%20Versions-XE3..12-blue.svg)
+![Delphi Supported Versions](https://img.shields.io/badge/Delphi%20Supported%20Versions-XE3..13-blue.svg)
 ![Platforms](https://img.shields.io/badge/Platforms-Win32,Win64,Android,iOS,Mac,Linux-red.svg)
 ![Auto Install](https://img.shields.io/badge/-Auto%20Install%20App-orange.svg)
 ![VCL and FMX](https://img.shields.io/badge/-VCL%20and%20FMX-lightgrey.svg)
@@ -543,7 +543,7 @@ Tags must follow the hierarchy as they were opened:
 4. Right-click **DzHTMLTextDesign_VCL** or **DzHTMLTextDesign_FMX** and select **Install**.
 5. In **Tools > Options**, add the library path for your platform. For Win32, use `Lib\Win32\Release`.
 
-Supports Delphi XE3 through Delphi 12.
+Supports Delphi XE3 through Delphi 13.
 
 ## Component Properties
 
