@@ -707,7 +707,7 @@ uses
   , Winapi.GDIPOBJ, Winapi.GDIPAPI
 {$ENDIF};
 
-const STR_VERSION = '6.13';
+const STR_VERSION = '6.14';
 
 const DEFAULT_PPI = 96;
 
