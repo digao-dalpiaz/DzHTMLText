@@ -926,6 +926,7 @@ begin
   FPaintBuffer.Free;
   {$ENDIF}
   {$IF Defined(VCL) and Defined(DCC) and Defined(USE_IMGLST)}
+  if Assigned(FImages) then FImages.UnRegisterChanges(FImageChangeLink);
   ClearImageIconCache;
   FImageIcons.Free;
   FImageChangeLink.Free;
